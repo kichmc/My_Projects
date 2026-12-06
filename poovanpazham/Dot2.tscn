@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cd2yjvkvf853y"]
+
+[ext_resource type="Script" uid="uid://cmc26hieflthn" path="res://dot_2.gd" id="1_7d7e5"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_lockp"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7d7e5"]
+radius = 28.01785
+
+[node name="Node" type="Node2D" unique_id=148973166]
+script = ExtResource("1_7d7e5")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="." unique_id=1704949745]
+self_modulate = Color(1, 0, 0, 1)
+scale = Vector2(40, 40)
+mesh = SubResource("SphereMesh_lockp")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1436295987]
+scale = Vector2(0.6800004, 0.6800004)
+collision_layer = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2084925584]
+shape = SubResource("CircleShape2D_7d7e5")
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

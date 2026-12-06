@@ -1,0 +1,215 @@
+[gd_scene format=3 uid="uid://bxddk0orhhp8o"]
+
+[ext_resource type="Script" uid="uid://bifaj32fr2aqy" path="res://board.gd" id="1_8l818"]
+[ext_resource type="PackedScene" uid="uid://c14m0hkqdtsnw" path="res://Dots.tscn" id="1_p0ybc"]
+[ext_resource type="PackedScene" uid="uid://cd2yjvkvf853y" path="res://Dot2.tscn" id="2_psm7c"]
+[ext_resource type="Script" uid="uid://cgdxavixd0u0p" path="res://Point.gd" id="4_jqgjh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lockp"]
+radius = 58.00862
+
+[node name="Board" type="Node2D" unique_id=515144703 node_paths=PackedStringArray("points")]
+script = ExtResource("1_8l818")
+points = [null, null, null, null, null, null, null, null, null]
+metadata/_edit_lock_ = true
+
+[node name="Board_container" type="Node2D" parent="." unique_id=2081220838]
+
+[node name="Edge_container" type="Node2D" parent="Board_container" unique_id=1474133282]
+
+[node name="Edges" type="Line2D" parent="Board_container/Edge_container" unique_id=8019780]
+position = Vector2(-2.15, 0)
+scale = Vector2(0.85, 1)
+points = PackedVector2Array(2.5294118, 0.99999994, 435.47058, 0)
+metadata/_edit_lock_ = true
+
+[node name="Edges2" type="Line2D" parent="Board_container/Edge_container" unique_id=1706280704]
+position = Vector2(363.99997, -1.9999999)
+rotation = 1.5707964
+scale = Vector2(0.85, 1)
+points = PackedVector2Array(2.5294118, 0.99999994, 435.47058, 0)
+metadata/_edit_lock_ = true
+
+[node name="Edges3" type="Line2D" parent="Board_container/Edge_container" unique_id=1051324022]
+position = Vector2(-5.0000005, 362)
+scale = Vector2(0.85, 1)
+points = PackedVector2Array(2.5294118, 0.99999994, 435.47058, 0)
+metadata/_edit_lock_ = true
+
+[node name="Edges4" type="Line2D" parent="Board_container/Edge_container" unique_id=1642362814]
+position = Vector2(-1.9999995, -5)
+rotation = 1.5707964
+scale = Vector2(0.85, 1)
+points = PackedVector2Array(2.5294118, 0.99999994, 435.47058, 0)
+metadata/_edit_lock_ = true
+
+[node name="Cross_axis_container" type="Node2D" parent="Board_container" unique_id=300561042]
+
+[node name="Line2D" type="Line2D" parent="Board_container/Cross_axis_container" unique_id=2040340824]
+position = Vector2(365, -3)
+points = PackedVector2Array(2, 1, -366, 362)
+
+[node name="Line2D2" type="Line2D" parent="Board_container/Cross_axis_container" unique_id=1941527973]
+position = Vector2(362, 367)
+rotation = 1.5707964
+points = PackedVector2Array(2, 1, -366, 362)
+
+[node name="plus_axis_container" type="Node2D" parent="Board_container" unique_id=1329539894]
+
+[node name="Line2D" type="Line2D" parent="Board_container/plus_axis_container" unique_id=1754307337]
+position = Vector2(0, 182)
+points = PackedVector2Array(2, -2, 366, -3)
+
+[node name="Line2D2" type="Line2D" parent="Board_container/plus_axis_container" unique_id=702574825]
+position = Vector2(176, 1)
+rotation = 1.5707964
+points = PackedVector2Array(2, -2, 366, -3)
+
+[node name="Player_black" type="Node2D" parent="." unique_id=917238563]
+position = Vector2(164, 6)
+
+[node name="1" parent="Player_black" unique_id=699887463 instance=ExtResource("1_p0ybc")]
+position = Vector2(314, 186)
+player = 0
+
+[node name="2" parent="Player_black" unique_id=148973166 instance=ExtResource("1_p0ybc")]
+position = Vector2(307, 2)
+player = 0
+
+[node name="3" parent="Player_black" unique_id=204801608 instance=ExtResource("1_p0ybc")]
+position = Vector2(324, 347)
+player = 0
+
+[node name="Player_red" type="Node2D" parent="." unique_id=224219948]
+position = Vector2(-154, 83)
+
+[node name="1" parent="Player_red" unique_id=1652119069 instance=ExtResource("2_psm7c")]
+position = Vector2(24, 108)
+player = 1
+
+[node name="2" parent="Player_red" unique_id=1670269404 instance=ExtResource("2_psm7c")]
+position = Vector2(17, -76)
+player = 1
+
+[node name="3" parent="Player_red" unique_id=2135086623 instance=ExtResource("2_psm7c")]
+position = Vector2(21, 287)
+player = 1
+
+[node name="Points" type="Node2D" parent="." unique_id=445891040]
+
+[node name="1" type="Area2D" parent="Points" unique_id=185100385 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(1, -1)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../2")
+bro2 = NodePath("../4")
+bro3 = NodePath("../5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/1" unique_id=269989810]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="2" type="Area2D" parent="Points" unique_id=701129645 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(178, 2)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../1")
+bro2 = NodePath("../3")
+bro3 = NodePath("../5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/2" unique_id=1488206689]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="3" type="Area2D" parent="Points" unique_id=1332786012 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(362, 1)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../2")
+bro2 = NodePath("../5")
+bro3 = NodePath("../6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/3" unique_id=39042998]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="4" type="Area2D" parent="Points" unique_id=1236351907 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(0, 180)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../5")
+bro2 = NodePath("../1")
+bro3 = NodePath("../7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/4" unique_id=991555275]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="5" type="Area2D" parent="Points" unique_id=759498707 node_paths=PackedStringArray("bro1", "bro2", "bro3", "bro4", "bro5", "bro6", "bro7", "bro8")]
+position = Vector2(179, 182)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 0
+bro1 = NodePath("../1")
+bro2 = NodePath("../2")
+bro3 = NodePath("../3")
+bro4 = NodePath("../4")
+bro5 = NodePath(".")
+bro6 = NodePath("../6")
+bro7 = NodePath("../7")
+bro8 = NodePath("../8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/5" unique_id=559517540]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="6" type="Area2D" parent="Points" unique_id=1545562029 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(361, 181)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../3")
+bro2 = NodePath("../5")
+bro3 = NodePath("../9")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/6" unique_id=339908744]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="7" type="Area2D" parent="Points" unique_id=2139558877 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(-1, 361)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../4")
+bro2 = NodePath("../5")
+bro3 = NodePath("../8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/7" unique_id=856878109]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="8" type="Area2D" parent="Points" unique_id=1281971689 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(181, 362)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../5")
+bro2 = NodePath("../7")
+bro3 = NodePath("../9")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/8" unique_id=1034335604]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="9" type="Area2D" parent="Points" unique_id=758461342 node_paths=PackedStringArray("bro1", "bro2", "bro3")]
+position = Vector2(366, 360)
+collision_mask = 6
+script = ExtResource("4_jqgjh")
+cat = 1
+bro1 = NodePath("../8")
+bro2 = NodePath("../6")
+bro3 = NodePath("../5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Points/9" unique_id=31725252]
+shape = SubResource("CircleShape2D_lockp")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=697066532]
+position = Vector2(207, 193)
